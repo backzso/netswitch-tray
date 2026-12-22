@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="How NetSwitch Tray fails over from Ethernet to a phone hotspot">
+  <defs>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e7d99"/></marker>
+  </defs>
+
+  <rect width="1280" height="560" rx="20" fill="#0d1424"/>
+
+  <g font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="60" y="64" fill="#ffffff" font-size="30" font-weight="700">How it works</text>
+    <text x="60" y="96" fill="#8b9bb8" font-size="18">Both adapters stay connected. NetSwitch only changes which one Windows prefers (the interface metric).</text>
+
+    <!-- PC -->
+    <g transform="translate(60,200)">
+      <rect width="210" height="170" rx="16" fill="#151f35" stroke="#2b3d61" stroke-width="1.5"/>
+      <rect x="45" y="30" width="120" height="76" rx="6" fill="#0d1424" stroke="#3a4f78" stroke-width="2"/>
+      <rect x="92" y="106" width="26" height="14" fill="#3a4f78"/>
+      <rect x="70" y="120" width="70" height="6" rx="3" fill="#3a4f78"/>
+      <circle cx="105" cy="68" r="20" fill="#1f6feb"/>
+      <text x="105" y="76" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">W</text>
+      <text x="105" y="153" fill="#e6edf7" font-size="18" font-weight="600" text-anchor="middle">Windows PC</text>
+    </g>
+
+    <!-- top path: cable -->
+    <path d="M270 240 C 330 240, 330 175, 390 175" fill="none" stroke="#6e7d99" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrGrey)"/>
+    <text x="300" y="168" fill="#8b9bb8" font-size="15" text-anchor="middle">Ethernet</text>
+    <text x="300" y="186" fill="#6e7d99" font-size="13" text-anchor="middle">metric 500</text>
+
+    <g transform="translate(395,135)">
+      <rect width="170" height="80" rx="14" fill="#151f35" stroke="#2b3d61" stroke-width="1.5"/>
+      <text x="85" y="36" fill="#e6edf7" font-size="18" font-weight="600" text-anchor="middle">Router</text>
+      <text x="85" y="60" fill="#8b9bb8" font-size="14" text-anchor="middle">still up</text>
+    </g>
+    <path d="M565 175 L 655 175" fill="none" stroke="#6e7d99" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrGrey)"/>
+
+    <g transform="translate(660,135)">
+      <rect width="190" height="80" rx="14" fill="#2a1418" stroke="#cf222e" stroke-width="1.5"/>
+      <text x="95" y="36" fill="#ffb3b8" font-size="18" font-weight="600" text-anchor="middle">Cable modem</text>
+      <text x="95" y="60" fill="#ff7b84" font-size="14" text-anchor="middle">drops / resets</text>
+    </g>
+    <g transform="translate(895,175)">
+      <circle r="20" fill="#cf222e"/>
+      <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <path d="M850 175 L 873 175" stroke="#6e7d99" stroke-width="3" stroke-dasharray="6 6"/>
+
+    <!-- bottom path: hotspot -->
+    <path d="M270 330 C 330 330, 330 395, 390 395" fill="none" stroke="#58a6ff" stroke-width="4" marker-end="url(#arrBlue)"/>
+    <text x="300" y="405" fill="#9ecbff" font-size="15" text-anchor="middle" font-weight="600">Wi-Fi</text>
+    <text x="300" y="424" fill="#79b4ff" font-size="13" text-anchor="middle">metric 5</text>
+
+    <g transform="translate(395,355)">
+      <rect width="170" height="80" rx="14" fill="#0f2142" stroke="#1f6feb" stroke-width="1.5"/>
+      <text x="85" y="36" fill="#e6edf7" font-size="18" font-weight="600" text-anchor="middle">Phone hotspot</text>
+      <text x="85" y="60" fill="#9ecbff" font-size="14" text-anchor="middle">mobile data</text>
+    </g>
+    <path d="M565 395 L 655 395" fill="none" stroke="#58a6ff" stroke-width="4" marker-end="url(#arrBlue)"/>
+    <g transform="translate(660,355)">
+      <rect width="190" height="80" rx="14" fill="#0f2142" stroke="#1f6feb" stroke-width="1.5"/>
+      <text x="95" y="36" fill="#e6edf7" font-size="18" font-weight="600" text-anchor="middle">Mobile network</text>
+      <text x="95" y="60" fill="#9ecbff" font-size="14" text-anchor="middle">4G / 5G</text>
+    </g>
+    <path d="M850 395 C 940 395, 960 310, 1030 310" fill="none" stroke="#58a6ff" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+    <!-- internet -->
+    <g transform="translate(1015,250)">
+      <path d="M45 110 H165 A38 38 0 0 0 168 34 A55 55 0 0 0 66 26 A42 42 0 0 0 45 110 Z" fill="#151f35" stroke="#3fb950" stroke-width="2"/>
+      <text x="108" y="80" fill="#e6edf7" font-size="20" font-weight="600" text-anchor="middle">Internet</text>
+    </g>
+
+    <!-- footer notes -->
+    <g transform="translate(60,470)">
+      <rect width="1160" height="62" rx="12" fill="#121b2e" stroke="#22314f"/>
+      <circle cx="30" cy="31" r="6" fill="#3fb950"/>
+      <text x="48" y="37" fill="#c9d5ea" font-size="16">Every 3 s: a TCP handshake to 1.1.1.1 / 8.8.8.8:443 <tspan font-weight="600">from the Ethernet IP only</tspan>. Nothing is sent over the hotspot.</text>
+    </g>
+    <text x="1220" y="452" fill="#6e7d99" font-size="14" text-anchor="end">~9 s without internet on the cable → Wi-Fi · 60 s healthy → back to cable</text>
+  </g>
+</svg>

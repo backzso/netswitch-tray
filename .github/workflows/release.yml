@@ -1,0 +1,46 @@
+# Builds NetSwitchTray.exe with the in-box Windows C# compiler.
+# - On every push to main / manual run: build check, exe kept as a workflow artifact.
+# - When a GitHub Release is published: the exe + SHA-256 are attached to that release.
+# Only GitHub's own actions (checkout, upload-artifact) and the preinstalled gh CLI are used.
+name: build
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: cmd
+        env:
+          CI: "true"
+        run: build.bat
+
+      - name: Checksum
+        shell: pwsh
+        run: (Get-FileHash NetSwitchTray.exe -Algorithm SHA256).Hash | Out-File -Encoding ascii NetSwitchTray.exe.sha256
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetSwitchTray
+          path: |
+            NetSwitchTray.exe
+            NetSwitchTray.exe.sha256
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" NetSwitchTray.exe NetSwitchTray.exe.sha256 --clobber
